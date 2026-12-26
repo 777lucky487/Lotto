@@ -1,5 +1,13 @@
 {
-  "updated": "2026-12-26T15:48:41.367618",
+  "updated": "2026-12-26T15:55:38.057768",
   "games": {},
-  "error": "HTTP Error 403: Forbidden"
+  "errors": {
+    "saturday": "not found",
+    "medley": "not found",
+    "oz": "not found",
+    "powerball": "not found",
+    "setforlife": "not found",
+    "cash3": "not found",
+    "super66": "not found"
+  }
 }
