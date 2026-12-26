@@ -7,7 +7,11 @@ for gid,(key,label) in MAP.items():
     try:
         r = data["data"][gid]["results"][0]
         nums = [int(x) for x in r["winning_numbers_display"].split(",") if x.strip()!=""]
-        results["games"][key] = {"win": ", ".join(str(x) for x in nums), "info": label+" "+r["draw_date"]+": "+",".join(str(x) for x in nums), "past": nums}
+        supp = [int(x) for x in r.get("supplementary_numbers_display","").split(",") if x.strip()!=""]
+        win = ", ".join(str(x) for x in nums)
+        if supp:
+            win += " + " + ", ".join(str(x) for x in supp)
+        results["games"][key] = {"win": win, "info": label+" "+r["draw_date"]+": "+win, "past": nums, "supp": supp}
     except Exception as e:
         results.setdefault("errors",{})[key] = str(e)
 with open("results.json","w") as f:
