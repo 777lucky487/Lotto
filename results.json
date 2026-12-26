@@ -1,6 +1,10 @@
 {
-  "updated": "2026-12-26T15:59:49.628550",
+  "updated": "2026-12-26T16:04:27.943822",
   "games": {},
-  "debug": " Saturday Lotto Results | Saturday Winning Lotto Numbers WA .sr-only[data-astro-cid-ncxtgfcq]{clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.peer[data-astro-cid-ncxtgfcq]:checked+label[data-astro-cid-ncxtgfcq] .lucide-chevron-down[data-astro-cid-ncxtgfcq]{transform:rotate(180deg)}.content-animator[data-astro-cid-ncxtgfcq]{grid-template-rows:0fr}.peer[data-astro-cid-ncxtgfcq]:checked~.content-animator[data-astro-cid-ncxtgfcq]{grid-template-rows:1fr} astro-island,astro-slot,astro-static-slot{display:contents} (()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event(\"astro:load\"));})(); (()=>{var g=Object.defineProperty;var w=(a,s,c)=>s in a?g(a,s,{enumerable:!0,configurable:!0,writable:!0,value:c}):a[s]=c;var l=(a,s,c)=>w(a,typeof s!=\"symbol\"?s+\"\":s,c);var E=new Set([\"__proto__\",\"constructor\",\"prototype\"]);{let a={0:t=>y(t),1:t=>c(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(c(",
-  "len": 220715
+  "debug": {
+    "Winning numbers": "NOT FOUND",
+    "4739": "NOT FOUND",
+    "4741": "0.9317 33.7252 50.6855 33.9996 50.2706C35.6688 47.7487 38.5445 41.5446 39.0503 28.3365C39.08 27.5763 39.318 27.4937 39.6023 27.4672C42.7986 27.183 45.8066 27.0392 48.5451 27.0392C48.7914 27.0392 49.0376 27.0392 49.3004 27.0425C49.821 27.0425 50.1747 26.8243 50.2722 26.4459C50.3862 26.0013 50.092 25.4741 49.5731 25.1899C47.7964 24.2197 44.6232 23.0414 39.599 22.9356C39.0833 22.9241 39.0156 22.7687 38.9726 22.1572C38.4768 15.188 36.7778 11.8248 36.2688 10.9604C35.9597 10.4366 35.5316 10.1358 35.092 10.1358C34.8342 10.1424 34.5946 10.2465 34.4144 10.4333ZM138.58 10.4333C138.367 10.658 138.258 10.977 138.274 11.3339C138.434 14.7517 138.423 18.9527 138.243 23.8165C138.231 24.1173 138.104 24.2908 137.83 24.3801C134.594 25.4444 132.513 27.6755 131.961 28.8323C131.708 29.3595 131.838 29.7049 131.939 29.8636C132.073 30.0751 132.314 30.2073 132.569 30.2073C132.655 30.2073 132.739 30.1925 132.819 30.1627C134.121 29.6669 135.878 29.1926 137.639 28.8621C137.717 28.8472 137.782 28.8406 137.836 28.84",
+    "19 December": "NOT FOUND"
+  }
 }
