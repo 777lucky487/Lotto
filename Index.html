@@ -1,1 +1,60 @@
-
+<html><body>
+<h1>WA Lotto - Auto Update</h1>
+<p id="upd">Loading latest from Lotterywest...</p>
+<p><b>Pick Game:</b></p>
+<button type="button" onclick="setG('saturday')">Saturday</button>
+<button type="button" onclick="setG('medley')">Millionaire Medley</button>
+<button type="button" onclick="setG('oz')">Oz Lotto</button>
+<button type="button" onclick="setG('powerball')">Powerball</button>
+<button type="button" onclick="setG('setforlife')">Set for Life</button>
+<button type="button" onclick="setG('cash3')">Cash 3</button>
+<button type="button" onclick="setG('super66')">Super66</button>
+<p id="gInfo"></p>
+<button type="button" onclick="gen()">GENERATE 20</button>
+<div id="genOut"></div>
+<p>Winning:</p>
+<input id="winBox" style="width:100%;padding:10px">
+<p>Your entries:</p>
+<textarea id="myBox" rows="5" style="width:100%"></textarea>
+<button type="button" onclick="doCheck()">CHECK</button>
+<div id="checkOut"></div>
+<p><b>Combine 2 Games:</b></p>
+<p>Game 1:</p>
+<button type="button" onclick="setA('saturday')">Sat</button>
+<button type="button" onclick="setA('medley')">Medley</button>
+<button type="button" onclick="setA('oz')">Oz</button>
+<button type="button" onclick="setA('powerball')">PB</button>
+<button type="button" onclick="setA('setforlife')">Set</button>
+<p id="aInfo">Game 1: Saturday</p>
+<p>Game 2:</p>
+<button type="button" onclick="setB('oz')">Oz</button>
+<button type="button" onclick="setB('saturday')">Sat</button>
+<button type="button" onclick="setB('medley')">Medley</button>
+<button type="button" onclick="setB('powerball')">PB</button>
+<button type="button" onclick="setB('setforlife')">Set</button>
+<p id="bInfo">Game 2: Oz Lotto</p>
+<button type="button" onclick="showComb()">SHOW COMBINE - MOST TO LEAST</button>
+<p>--- COMBINE RESULT BELOW ---</p>
+<div id="combOut"></div>
+<script>
+var G={
+saturday:{n:6,m:45,win:"15, 17, 18, 28, 40, 45",info:"Saturday 19 Dec: 15,17,18,28,40,45"},
+medley:{n:6,m:45,win:"41, 3, 27, 14, 7, 18",info:"Medley 25 Dec: 41,3,27,14,7,18"},
+oz:{n:7,m:47,win:"1, 7, 11, 16, 18, 26, 40",info:"Oz: 1,7,11,16,18,26,40"},
+powerball:{n:7,m:35,win:"9, 8, 12, 4, 18, 7, 28",info:"Powerball 24 Dec: 9,8,12,4,18,7,28"},
+setforlife:{n:7,m:44,win:"11, 32, 1, 18, 30, 20, 40",info:"Set for Life 25 Dec: 11,32,1,18,30,20,40"},
+cash3:{n:3,m:9,win:"4, 8, 0",info:"Cash 3: pick 3 digits 0-9"},
+super66:{n:6,m:9,win:"1, 3, 8, 1, 2, 9",info:"Super66 19 Dec: 1,3,8,1,2,9"}
+};
+var PAST={saturday:[15,17,18,28,40,45],medley:[41,3,27,14,7,18],oz:[1,7,11,16,18,26,40],powerball:[9,8,12,4,18,7,28],setforlife:[11,32,1,18,30,20,40]};
+var curG='saturday',combA='saturday',combB='oz';
+function setG(k){curG=k;document.getElementById('gInfo').innerHTML=G[k].info;document.getElementById('winBox').value=G[k].win;}
+function gen(){var g=G[curG],h='',t='';for(var s=1;s<=20;s++){var a=[];if(g.m==9){for(var i=0;i<g.n;i++)a.push(Math.floor(Math.random()*10));}else{while(a.length<g.n){var n=Math.floor(Math.random()*g.m)+1;if(a.indexOf(n)==-1)a.push(n);}a.sort(function(x,y){return x-y;});}h+='<p>Set '+s+': '+a.join(', ')+'</p>';t+=a.join(', ')+'\n';}document.getElementById('genOut').innerHTML=h;document.getElementById('myBox').value=t;}
+function doCheck(){var w=document.getElementById('winBox').value.split(',').map(function(x){return x.trim();});var lines=document.getElementById('myBox').value.split('\n').filter(function(l){return l.trim()!=='';});var h='';for(var i=0;i<lines.length;i++){var m=lines[i].split(',').map(function(x){return x.trim();});var c=0;for(var j=0;j<m.length;j++){if(w.indexOf(m[j])!==-1)c++;}h+='<p>Entry '+(i+1)+': Matched <b>'+c+'</b></p>';}document.getElementById('checkOut').innerHTML=h;}
+function setA(k){combA=k;document.getElementById('aInfo').innerHTML='Game 1: '+k;}
+function setB(k){combB=k;document.getElementById('bInfo').innerHTML='Game 2: '+k;}
+function showComb(){var all=(PAST[combA]||[]).concat(PAST[combB]||[]);var cc={};for(var i=0;i<all.length;i++)cc[all[i]]=(cc[all[i]]||0)+1;var list=Object.keys(cc).map(function(k){return{n:k,t:cc[k]};});list.sort(function(x,y){return y.t-x.t;});var h='<p><b>'+combA+' + '+combB+'</b></p>';for(var j=0;j<list.length;j++)h+='<p>Number <b>'+list[j].n+'</b> - '+list[j].t+' times</p>';document.getElementById('combOut').innerHTML=h;}
+setG('saturday');
+fetch('results.json').then(function(r){return r.json();}).then(function(d){document.getElementById('upd').innerHTML='Updated: '+d.updated+' from Lotterywest';for(var k in d.games){if(G[k]){G[k].win=d.games[k].win;G[k].info=d.games[k].info;}if(d.games[k].past)PAST[k]=d.games[k].past;}setG(curG);}).catch(function(){document.getElementById('upd').innerHTML='Using built-in numbers - robot not set up yet';});
+</script>
+</body></html>
