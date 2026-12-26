@@ -1,13 +1,6 @@
 {
-  "updated": "2026-12-26T15:55:38.057768",
+  "updated": "2026-12-26T15:59:49.628550",
   "games": {},
-  "errors": {
-    "saturday": "not found",
-    "medley": "not found",
-    "oz": "not found",
-    "powerball": "not found",
-    "setforlife": "not found",
-    "cash3": "not found",
-    "super66": "not found"
-  }
+  "debug": " Saturday Lotto Results | Saturday Winning Lotto Numbers WA .sr-only[data-astro-cid-ncxtgfcq]{clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.peer[data-astro-cid-ncxtgfcq]:checked+label[data-astro-cid-ncxtgfcq] .lucide-chevron-down[data-astro-cid-ncxtgfcq]{transform:rotate(180deg)}.content-animator[data-astro-cid-ncxtgfcq]{grid-template-rows:0fr}.peer[data-astro-cid-ncxtgfcq]:checked~.content-animator[data-astro-cid-ncxtgfcq]{grid-template-rows:1fr} astro-island,astro-slot,astro-static-slot{display:contents} (()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event(\"astro:load\"));})(); (()=>{var g=Object.defineProperty;var w=(a,s,c)=>s in a?g(a,s,{enumerable:!0,configurable:!0,writable:!0,value:c}):a[s]=c;var l=(a,s,c)=>w(a,typeof s!=\"symbol\"?s+\"\":s,c);var E=new Set([\"__proto__\",\"constructor\",\"prototype\"]);{let a={0:t=>y(t),1:t=>c(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(c(",
+  "len": 220715
 }
