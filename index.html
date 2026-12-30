@@ -11,7 +11,8 @@
 <button type="button" onclick="setG('super66')">Super66</button>
 <p id="gInfo"></p>
 <button type="button" onclick="gen()">GENERATE 20</button>
-<button type="button" onclick="genHot()">GENERATE 20 HOT</button>
+<button type="button" onclick="genHot('2')">GENERATE 20 HOT - LAST 2 DRAWS</button>
+<button type="button" onclick="genHot('14')">GENERATE 20 HOT - 2 WEEKS</button>
 <div id="genOut"></div>
 <p>Winning:</p>
 <input id="winBox" style="width:100%;padding:10px">
@@ -21,20 +22,21 @@
 <div id="checkOut"></div>
 <p><b>Combine All Games:</b></p>
 <p>Saturday + Medley + Oz + Powerball + Set for Life, main + supp</p>
-<button type="button" onclick="showComb()">SHOW COMBINE ALL - MOST TO LEAST</button>
+<button type="button" onclick="showComb('2')">COMBINE LAST 2 DRAWS EACH</button>
+<button type="button" onclick="showComb('14')">COMBINE 2 WEEKS</button>
 <p>--- COMBINE RESULT BELOW ---</p>
 <div id="combOut"></div>
 <script>
 var G={saturday:{n:6,m:45,win:"",info:"Saturday loading"},medley:{n:6,m:45,win:"",info:"Medley loading"},oz:{n:7,m:47,win:"",info:"Oz loading"},powerball:{n:7,m:35,win:"",info:"Powerball loading"},setforlife:{n:7,m:44,win:"",info:"Set for Life loading"},cash3:{n:3,m:9,win:"",info:"Cash 3 loading"},super66:{n:6,m:9,win:"",info:"Super66 loading"}};
-var PAST={},SUPP={};var curG='saturday';
+var DATA={};var curG='saturday';
 function setG(k){curG=k;document.getElementById('gInfo').innerHTML=G[k].info;document.getElementById('winBox').value=G[k].win;}
 function gen(){var g=G[curG],h='',t='';for(var s=1;s<=20;s++){var a=[];if(g.m==9){for(var i=0;i<g.n;i++)a.push(Math.floor(Math.random()*10));}else{while(a.length<g.n){var n=Math.floor(Math.random()*g.m)+1;if(a.indexOf(n)==-1)a.push(n);}a.sort(function(x,y){return x-y;});}h+='<p>Set '+s+': '+a.join(', ')+'</p>';t+=a.join(', ')+'\n';}document.getElementById('genOut').innerHTML=h;document.getElementById('myBox').value=t;}
-function hotPool(){var keys=['saturday','medley','oz','powerball','setforlife'];var all=[];for(var a=0;a<keys.length;a++){all=all.concat(PAST[keys[a]]||[]);all=all.concat(SUPP[keys[a]]||[]);}var cc={};for(var i=0;i<all.length;i++)cc[all[i]]=(cc[all[i]]||0)+1;return cc;}
-function genHot(){var g=G[curG];if(g.m==9){gen();return;}var cc=hotPool();var pool=[];for(var n=1;n<=g.m;n++){var w=1+(cc[n]||0)*3;for(var i=0;i<w;i++)pool.push(n);}var h='<p><b>Hot sets, 31 favoured</b></p>',t='';for(var s=1;s<=20;s++){var a=[];while(a.length<g.n){var x=pool[Math.floor(Math.random()*pool.length)];if(a.indexOf(x)==-1)a.push(x);}a.sort(function(p,q){return p-q;});h+='<p>Set '+s+': '+a.join(', ')+'</p>';t+=a.join(', ')+'\n';}document.getElementById('genOut').innerHTML=h;document.getElementById('myBox').value=t;}
+function hotPool(mode){var keys=['saturday','medley','oz','powerball','setforlife'];var all=[],draws='';for(var a=0;a<keys.length;a++){var d=DATA[keys[a]]||{};all=all.concat(d['past'+mode]||d.past||[]);all=all.concat(d['supp'+mode]||d.supp||[]);draws+=keys[a]+':'+(d['draws'+mode]||1)+' ';}var cc={};for(var i=0;i<all.length;i++)cc[all[i]]=(cc[all[i]]||0)+1;cc._draws=draws;cc._total=all.length;return cc;}
+function genHot(mode){var g=G[curG];if(g.m==9){gen();return;}var cc=hotPool(mode);var pool=[];for(var n=1;n<=g.m;n++){var w=1+(cc[n]||0)*3;for(var i=0;i<w;i++)pool.push(n);}var h='<p><b>Hot sets '+(mode=='2'?'last 2 draws':'2 weeks')+'</b><br>'+cc._draws+'</p>',t='';for(var s=1;s<=20;s++){var a=[];while(a.length<g.n){var x=pool[Math.floor(Math.random()*pool.length)];if(a.indexOf(x)==-1)a.push(x);}a.sort(function(p,q){return p-q;});h+='<p>Set '+s+': '+a.join(', ')+'</p>';t+=a.join(', ')+'\n';}document.getElementById('genOut').innerHTML=h;document.getElementById('myBox').value=t;}
 function nums(s){return (s.match(/\d+/g)||[]);}
 function doCheck(){var parts=document.getElementById('winBox').value.split('+');var w=nums(parts[0]);var supp=parts[1]?nums(parts[1]):[];var lines=document.getElementById('myBox').value.split('\n').filter(function(l){return l.trim()!=='';});var h='';for(var i=0;i<lines.length;i++){var m=nums(lines[i]);var c=0,cs=0;for(var j=0;j<m.length;j++){if(w.indexOf(m[j])!==-1)c++;if(supp.indexOf(m[j])!==-1)cs++;}h+='<p>Entry '+(i+1)+': Matched <b>'+c+'</b> + supp <b>'+cs+'</b></p>';}document.getElementById('checkOut').innerHTML=h;}
-function showComb(){var cc=hotPool();var total=0;for(var k in cc)total+=cc[k];var list=Object.keys(cc).map(function(k){return{n:k,t:cc[k]};});list.sort(function(x,y){return y.t-x.t||x.n-y.n;});var h='<p><b>All 5 games combined main+supp, '+total+' numbers</b></p>';for(var j=0;j<list.length;j++)h+='<p>Number <b>'+list[j].n+'</b> - '+list[j].t+' times</p>';document.getElementById('combOut').innerHTML=h;}
+function showComb(mode){var cc=hotPool(mode);var total=cc._total,draws=cc._draws;delete cc._total;delete cc._draws;var list=Object.keys(cc).map(function(k){return{n:k,t:cc[k]};});list.sort(function(x,y){return y.t-x.t||x.n-y.n;});var h='<p><b>Combine '+(mode=='2'?'last 2 draws each':'2 weeks')+', '+total+' numbers</b><br>'+draws+'</p>';for(var j=0;j<list.length;j++)h+='<p>Number <b>'+list[j].n+'</b> - '+list[j].t+' times</p>';document.getElementById('combOut').innerHTML=h;}
 setG('saturday');
-fetch('results.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){document.getElementById('upd').innerHTML='Updated: '+d.updated+' from Lotterywest';for(var k in d.games){if(G[k]){G[k].win=d.games[k].win;G[k].info=d.games[k].info;}if(d.games[k].past)PAST[k]=d.games[k].past;if(d.games[k].supp)SUPP[k]=d.games[k].supp;}setG(curG);}).catch(function(){document.getElementById('upd').innerHTML='Robot file not loaded';});
+fetch('results.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){document.getElementById('upd').innerHTML='Updated: '+d.updated+' from Lotterywest';DATA=d.games;for(var k in d.games){if(G[k]){G[k].win=d.games[k].win;G[k].info=d.games[k].info;}}setG(curG);}).catch(function(){document.getElementById('upd').innerHTML='Robot file not loaded';});
 </script>
 </body></html>
