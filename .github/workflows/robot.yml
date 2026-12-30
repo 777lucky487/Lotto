@@ -2,7 +2,7 @@ name: Lotto Robot
 "on":
   workflow_dispatch:
   schedule:
-    - cron: "0 15 * * *"
+    - cron: "0 13 * * *"
 permissions:
   contents: write
 jobs:
